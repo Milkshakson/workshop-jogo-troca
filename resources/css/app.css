@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-headline: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    --color-background: #0c0e12;
+    --color-background-elevated: #111417;
+    --color-background-panel: #171a1e;
+    --color-surface: #101318;
+    --color-surface-soft: #171b21;
+    --color-surface-muted: #1c2025;
+    --color-surface-strong: #22262b;
+
+    --color-primary: #97a9ff;
+    --color-primary-strong: #718bff;
+    --color-primary-deep: #3e65ff;
+    --color-primary-ink: #06153c;
+
+    --color-success: #1dfba5;
+    --color-success-strong: #00ec9a;
+    --color-success-ink: #03271b;
+
+    --color-danger: #ff716c;
+    --color-danger-strong: #ef4444;
+    --color-danger-ink: #3b0c10;
+
+    --color-warning: #f7c948;
+    --color-warning-strong: #eab308;
+    --color-warning-ink: #3c2a05;
+
+    --color-info: #3b82f6;
+    --color-info-ink: #081f42;
+
+    --color-text: #f8f9fe;
+    --color-text-muted: #a9abb0;
+    --color-text-soft: #73757a;
+    --color-text-inverted: #050816;
+
+    --color-border-soft: rgb(70 72 76 / 22%);
+    --color-border-strong: rgb(151 169 255 / 34%);
+    --color-glow-primary: rgb(151 169 255 / 35%);
+    --color-glow-success: rgb(29 251 165 / 28%);
+    --color-glow-danger: rgb(255 113 108 / 24%);
+    --color-glow-warning: rgb(247 201 72 / 24%);
+
+    --color-token-red: #ef4444;
+    --color-token-green: #22c55e;
+    --color-token-white: #f8fafc;
+    --color-token-yellow: #eab308;
+    --color-token-blue: #3b82f6;
+
+    --shadow-neon-sm: 0 0 0 1px rgb(151 169 255 / 10%), 0 0 24px rgb(151 169 255 / 10%);
+    --shadow-neon-md: 0 0 0 1px rgb(151 169 255 / 14%), 0 0 30px rgb(151 169 255 / 16%);
+    --shadow-panel: 0 24px 80px rgb(0 0 0 / 42%);
+    --radius-5xl: 2.5rem;
+}
+
+@layer base {
+    html {
+        @apply bg-background text-text;
+        color-scheme: dark;
+    }
+
+    body {
+        @apply min-h-screen bg-background font-sans text-text antialiased;
+        background-image:
+            radial-gradient(circle at top left, rgb(151 169 255 / 0.14), transparent 30%),
+            radial-gradient(circle at bottom right, rgb(29 251 165 / 0.08), transparent 26%),
+            linear-gradient(180deg, #0c0e12 0%, #090b10 100%);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    ::selection {
+        background: rgb(151 169 255 / 28%);
+        color: #fff;
+    }
+}
+
+@utility font-headline {
+    font-family: var(--font-headline);
+}
+
+@utility font-label {
+    font-family: var(--font-label);
+}
+
+@utility text-glow {
+    text-shadow: 0 0 18px rgb(151 169 255 / 38%);
+}
+
+@utility panel {
+    background:
+        linear-gradient(180deg, rgb(28 32 37 / 84%) 0%, rgb(12 14 18 / 94%) 100%);
+    border: 1px solid var(--color-border-soft);
+    box-shadow: var(--shadow-panel);
+    backdrop-filter: blur(18px);
+}
+
+@utility panel-muted {
+    background: linear-gradient(180deg, rgb(23 26 30 / 88%) 0%, rgb(17 20 23 / 92%) 100%);
+    border: 1px solid rgb(70 72 76 / 16%);
+}
+
+@utility glow-ring {
+    box-shadow:
+        0 0 0 1px rgb(151 169 255 / 16%),
+        0 0 24px rgb(151 169 255 / 12%),
+        inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+
+@utility glow-ring-success {
+    box-shadow:
+        0 0 0 1px rgb(29 251 165 / 18%),
+        0 0 24px rgb(29 251 165 / 12%);
+}
+
+@utility glow-ring-danger {
+    box-shadow:
+        0 0 0 1px rgb(255 113 108 / 16%),
+        0 0 24px rgb(255 113 108 / 10%);
+}
+
+@utility bg-grid {
+    background-image:
+        linear-gradient(rgb(70 72 76 / 10%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(70 72 76 / 10%) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+@utility token-glow-red {
+    box-shadow: inset 0 0 10px rgb(239 68 68 / 48%), 0 0 14px rgb(239 68 68 / 30%);
+}
+
+@utility token-glow-green {
+    box-shadow: inset 0 0 10px rgb(34 197 94 / 48%), 0 0 14px rgb(34 197 94 / 30%);
+}
+
+@utility token-glow-white {
+    box-shadow: inset 0 0 10px rgb(248 250 252 / 72%), 0 0 14px rgb(248 250 252 / 28%);
+}
+
+@utility token-glow-yellow {
+    box-shadow: inset 0 0 10px rgb(234 179 8 / 48%), 0 0 14px rgb(234 179 8 / 30%);
+}
+
+@utility token-glow-blue {
+    box-shadow: inset 0 0 10px rgb(59 130 246 / 52%), 0 0 14px rgb(59 130 246 / 30%);
+}
